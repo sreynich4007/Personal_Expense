@@ -1,1 +1,41 @@
-<p>sidebar works!</p>
+<nav class="sidebar">
+  <div class="logo">
+    <img src="assets/logo.png" alt="FinDash">
+    <span>BudgetApp</span>
+  </div>
+
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span class="nav-icon">D</span>
+        Dashboard
+      </a>
+    </li>
+    <li>
+      <a routerLink="/transactions" routerLinkActive="active">
+        <span class="nav-icon">T</span>
+        Transactions
+      </a>
+    </li>
+    <li>
+      <a routerLink="/budgets" routerLinkActive="active">
+        <span class="nav-icon">B</span>
+        Budgets
+      </a>
+    </li>
+    <li>
+      <a routerLink="/settings" routerLinkActive="active">
+        <span class="nav-icon">S</span>
+        Settings
+      </a>
+    </li>
+  </ul>
+
+  <div class="user-profile">
+    <div class="avatar">AM</div>
+    <div class="user-info">
+      <p class="name">User Name</p>
+      <p class="plan">Pro Plan</p>
+    </div>
+  </div>
+</nav>

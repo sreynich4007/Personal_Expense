@@ -1,1 +1,84 @@
-<p>budgets works!</p>
+<section class="budgets-page">
+  <header class="page-topbar card">
+    <div class="page-title">
+      <p class="eyebrow">Budgets</p>
+      <h1>Total Budget Status</h1>
+      <p class="subtext">Manage your monthly spending limits across all categories.</p>
+    </div>
+    <div class="topbar-actions">
+      <label class="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="text" placeholder="Search categories..." />
+      </label>
+      <select class="month-select">
+        <option>March 2026</option>
+        <option>February 2026</option>
+        <option>January 2026</option>
+      </select>
+      <button class="primary-btn">Create New Budget</button>
+    </div>
+  </header>
+
+  <section class="summary card">
+    <div class="summary-row">
+      <div>
+        <p class="summary-label">Total Spent / Total Budget</p>
+        <div class="summary-amount">
+          {{ totalSpent | currency }}
+          <span>/ {{ totalLimit | currency }}</span>
+        </div>
+      </div>
+      <div class="summary-meta">
+        <p class="summary-label">Remaining</p>
+        <div class="summary-remaining">{{ remaining | currency }}</div>
+        <div class="summary-percent">{{ usedPercent }}% used</div>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="usedPercent"></div>
+    </div>
+  </section>
+
+  <section class="budget-grid">
+    <article class="category-card card" *ngFor="let b of budgets">
+      <div class="card-top">
+        <div class="category-info">
+          <span class="category-badge" [style.background-color]="b.color">
+            {{ b.category?.charAt(0) }}
+          </span>
+          <div>
+            <h4>{{ b.category }}</h4>
+            <p class="category-subtext">Monthly budget</p>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="amount-info">
+        <strong>{{ b.spent | currency }}</strong>
+        <span>/ {{ b.limit | currency }}</span>
+      </div>
+      <div class="progress-track slim">
+        <div
+          class="progress-fill"
+          [style.width.%]="getPercent(b.spent, b.limit)"
+          [style.background-color]="b.color"
+        ></div>
+      </div>
+      <div class="card-footer">
+        <span>{{ getPercent(b.spent, b.limit) }}% used</span>
+        <span class="remaining">{{ (b.limit - b.spent) | currency }} left</span>
+      </div>
+    </article>
+
+    <article class="add-card card">
+      <div class="add-inner">
+        <span class="add-icon">+</span>
+        <h4>Add New Category</h4>
+        <p>Create a custom budget limit</p>
+      </div>
+    </article>
+  </section>
+</section>

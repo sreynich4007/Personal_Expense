@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { SidebarComponent } from './components/shared/sidebar/sidebar.component'; // Verify path
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true, // This is likely true
+  imports: [RouterOutlet, SidebarComponent], // Add SidebarComponent here
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css']
 })
-export class AppComponent {
-  title = 'BudgetExpense';
-}
+export class AppComponent { }

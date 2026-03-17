@@ -1,1 +1,112 @@
-<p>dashboard works!</p>
+<section class="dashboard-page">
+  <header class="dashboard-topbar">
+    <div>
+      <p class="eyebrow">Overview</p>
+      <h1>Dashboard</h1>
+    </div>
+    <div class="topbar-actions">
+      <label class="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="text" placeholder="Search transactions..." />
+      </label>
+      <button class="primary-btn">Add Transaction</button>
+    </div>
+  </header>
+
+  <section class="stats-grid">
+    <article class="stat-card card">
+      <p>Total Balance</p>
+      <h2>{{ totals?.balance | currency }}</h2>
+      <span class="trend up">+5.2%</span>
+    </article>
+    <article class="stat-card card">
+      <p>Monthly Income</p>
+      <h2>{{ totals?.income | currency }}</h2>
+      <span class="trend up">+2.1%</span>
+    </article>
+    <article class="stat-card card">
+      <p>Monthly Expenses</p>
+      <h2>{{ totals?.expenses | currency }}</h2>
+      <span class="trend down">-1.5%</span>
+    </article>
+  </section>
+
+  <section class="card chart-card">
+    <div class="chart-header">
+      <div>
+        <h3>Spending Trends</h3>
+        <p>Last 30 Days</p>
+      </div>
+      <div class="chart-tabs">
+        <button class="pill active">30D</button>
+        <button class="pill">3M</button>
+        <button class="pill">1Y</button>
+      </div>
+    </div>
+    <div class="chart-area">
+      <svg viewBox="0 0 600 180" preserveAspectRatio="none">
+        <path d="M0,120 C80,80 120,140 180,110 C230,85 260,40 320,60 C380,80 410,140 470,120 C520,100 550,40 600,60" fill="none" stroke="#2563eb" stroke-width="4" />
+        <path d="M0,120 C80,80 120,140 180,110 C230,85 260,40 320,60 C380,80 410,140 470,120 C520,100 550,40 600,60 L600,180 L0,180 Z" fill="url(#gradient)" opacity="0.25" />
+        <defs>
+          <linearGradient id="gradient" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#60a5fa" />
+            <stop offset="100%" stop-color="#eff6ff" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="card">
+      <div class="section-header">
+        <h3>Recent Transactions</h3>
+        <a class="link" routerLink="/transactions">View All</a>
+      </div>
+      <div class="transaction" *ngFor="let t of recentTransactions">
+        <div>
+          <p class="tx-title">{{ t.description }}</p>
+          <p class="tx-meta">{{ t.category }} • {{ t.date }}</p>
+        </div>
+        <span [class]="t.amount > 0 ? 'amount income' : 'amount expense'">
+          {{ t.amount | currency }}
+        </span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <h3>Budget Overview</h3>
+        <a class="link" routerLink="/budgets">View All</a>
+      </div>
+      <div class="budget-row">
+        <span>Housing</span>
+        <div class="bar">
+          <span style="width: 80%"></span>
+        </div>
+        <span>$1,200 / $1,500</span>
+      </div>
+      <div class="budget-row">
+        <span>Food & Dining</span>
+        <div class="bar orange">
+          <span style="width: 75%"></span>
+        </div>
+        <span>$450 / $600</span>
+      </div>
+      <div class="budget-row">
+        <span>Transportation</span>
+        <div class="bar green">
+          <span style="width: 40%"></span>
+        </div>
+        <span>$120 / $300</span>
+      </div>
+      <div class="budget-row">
+        <span>Entertainment</span>
+        <div class="bar red">
+          <span style="width: 95%"></span>
+        </div>
+        <span>$210 / $200</span>
+      </div>
+    </div>
+  </section>
+</section>

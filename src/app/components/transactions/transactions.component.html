@@ -1,1 +1,76 @@
-<p>transactions works!</p>
+<section class="transactions-page">
+  <header class="transactions-topbar">
+    <div>
+      <p class="eyebrow">Transactions</p>
+      <h1>All Transactions</h1>
+    </div>
+    <div class="topbar-actions">
+      <label class="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="text" placeholder="Search transactions..." />
+      </label>
+      <button class="ghost-btn">Export</button>
+    </div>
+  </header>
+
+  <div class="transactions-layout">
+    <div class="main-content card">
+      <div class="filters">
+        <button class="pill active">Date Range</button>
+        <button class="pill">Category</button>
+        <button class="pill">Type</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of allTransactions">
+            <td>{{ t.date }}</td>
+            <td>{{ t.description }}</td>
+            <td><span class="cat-tag">{{ t.category }}</span></td>
+            <td [ngClass]="t.amount > 0 ? 'text-success' : 'text-danger'">
+              {{ t.amount | currency }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quick-add card">
+      <div class="quick-header">
+        <div class="quick-icon">+</div>
+        <div>
+          <h3>Quick Add</h3>
+          <p>Add income or expense instantly</p>
+        </div>
+      </div>
+      <div class="toggle-group">
+        <button [class.active]="form.type === 'expense'" (click)="setType('expense')">Expense</button>
+        <button [class.active]="form.type === 'income'" (click)="setType('income')">Income</button>
+      </div>
+      <div class="form-group">
+        <label>Amount</label>
+        <input type="number" placeholder="$ 0.00" [(ngModel)]="form.amount" />
+
+        <label>Description</label>
+        <input type="text" placeholder="e.g. Grocery shopping" [(ngModel)]="form.description" />
+
+        <label>Category</label>
+        <select [(ngModel)]="form.category">
+          <option value="">Select category...</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" [(ngModel)]="form.date" />
+      </div>
+      <button class="btn-save" (click)="saveTransaction()">Save Transaction</button>
+    </div>
+  </div>
+</section>
