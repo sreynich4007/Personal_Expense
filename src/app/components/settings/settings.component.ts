@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css']
 })
-export class SettingsComponent {
+export class SettingsComponent implements OnInit {
   profile = {
     name: 'Alex Morgan',
     email: 'alex.morgan@email.com',
@@ -21,7 +21,19 @@ export class SettingsComponent {
 
   saveMessage = '';
 
+  ngOnInit(): void {
+    if (typeof localStorage !== 'undefined') {
+      const saved = localStorage.getItem('expenseSettings');
+      if (saved) {
+        this.profile = { ...this.profile, ...JSON.parse(saved) };
+      }
+    }
+  }
+
   saveSettings(): void {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('expenseSettings', JSON.stringify(this.profile));
+    }
     this.saveMessage = 'Settings saved locally.';
     setTimeout(() => (this.saveMessage = ''), 2500);
   }

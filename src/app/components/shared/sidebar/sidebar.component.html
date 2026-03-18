@@ -31,11 +31,36 @@
     </li>
   </ul>
 
-  <div class="user-profile">
-    <div class="avatar">AM</div>
+  <div class="user-profile" (contextmenu)="openProfileMenu($event)">
+    <div
+      class="avatar"
+      [style.backgroundImage]="profile.photoUrl ? 'url(' + profile.photoUrl + ')' : ''"
+    >
+      <span *ngIf="!profile.photoUrl">{{ profile.name ? profile.name[0] : 'U' }}</span>
+    </div>
     <div class="user-info">
-      <p class="name">User Name</p>
+      <p class="name">{{ profile.name }}</p>
       <p class="plan">Pro Plan</p>
+    </div>
+  </div>
+
+  <div class="profile-menu card" *ngIf="showProfileMenu">
+    <h4>Edit Profile</h4>
+    <label>
+      Name
+      <input type="text" [(ngModel)]="profile.name" />
+    </label>
+    <label>
+      Phone
+      <input type="text" [(ngModel)]="profile.phone" />
+    </label>
+    <label>
+      Photo URL
+      <input type="text" [(ngModel)]="profile.photoUrl" />
+    </label>
+    <div class="menu-actions">
+      <button class="ghost-btn" (click)="closeProfileMenu()">Cancel</button>
+      <button class="primary-btn" (click)="saveProfile()">Save</button>
     </div>
   </div>
 </nav>

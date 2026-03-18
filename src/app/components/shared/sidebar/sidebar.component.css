@@ -5,6 +5,7 @@
   padding: 28px 20px;
   gap: 28px;
   background: #ffffff;
+  position: relative;
 }
 
 .logo {
@@ -85,6 +86,8 @@
   display: grid;
   place-items: center;
   font-weight: 700;
+  background-size: cover;
+  background-position: center;
 }
 
 .user-info .name {
@@ -95,4 +98,59 @@
 .user-info .plan {
   font-size: 12px;
   color: var(--slate-400);
+}
+
+.profile-menu {
+  position: absolute;
+  left: 20px;
+  bottom: 110px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.profile-menu h4 {
+  font-size: 14px;
+}
+
+.profile-menu label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--slate-600);
+}
+
+.profile-menu input {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--slate-200);
+  background: #f8fafc;
+}
+
+.menu-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.primary-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--brand-600);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghost-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--slate-200);
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
 }

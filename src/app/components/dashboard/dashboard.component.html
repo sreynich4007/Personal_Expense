@@ -7,9 +7,9 @@
     <div class="topbar-actions">
       <label class="search">
         <span class="search-icon" aria-hidden="true"></span>
-        <input type="text" placeholder="Search transactions..." />
+        <input type="text" placeholder="Search transactions..." [ngModel]="searchTerm" (ngModelChange)="updateSearch($event)" />
       </label>
-      <button class="primary-btn">Add Transaction</button>
+      <button class="primary-btn" (click)="toggleAddPanel()">Add Transaction</button>
     </div>
   </header>
 
@@ -107,6 +107,41 @@
         </div>
         <span>$210 / $200</span>
       </div>
+    </div>
+  </section>
+
+  <section class="add-panel card" *ngIf="showAddPanel">
+    <div class="panel-header">
+      <h3>Add Transaction</h3>
+      <button class="ghost-btn" (click)="toggleAddPanel()">Close</button>
+    </div>
+    <div class="toggle-group">
+      <button [class.active]="form.type === 'expense'" (click)="setType('expense')">Expense</button>
+      <button [class.active]="form.type === 'income'" (click)="setType('income')">Income</button>
+    </div>
+    <div class="form-grid">
+      <label>
+        Amount
+        <input type="number" [(ngModel)]="form.amount" />
+      </label>
+      <label>
+        Category
+        <select [(ngModel)]="form.category">
+          <option value="">Select category...</option>
+          <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+        </select>
+      </label>
+      <label>
+        Date
+        <input type="date" [(ngModel)]="form.date" />
+      </label>
+      <label>
+        Description
+        <input type="text" [(ngModel)]="form.description" />
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="primary-btn" (click)="addTransaction()">Save Transaction</button>
     </div>
   </section>
 </section>

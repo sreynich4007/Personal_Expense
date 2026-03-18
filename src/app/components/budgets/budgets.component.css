@@ -102,6 +102,15 @@
   background: var(--brand-700);
 }
 
+.ghost-btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--slate-200);
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .summary {
   display: flex;
   flex-direction: column;
@@ -236,6 +245,7 @@
   display: grid;
   place-items: center;
   min-height: 220px;
+  cursor: pointer;
 }
 
 .add-inner {
@@ -300,6 +310,46 @@
 
 .switch input:checked + .slider::before {
   transform: translateX(20px);
+}
+
+.create-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.form-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--slate-600);
+}
+
+.form-row input[type='text'],
+.form-row input[type='number'],
+.form-row input[type='color'] {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--slate-200);
+  background: #f8fafc;
+}
+
+.form-row input[type='color'] {
+  padding: 6px;
+  height: 42px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 @media (max-width: 900px) {

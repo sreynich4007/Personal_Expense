@@ -15,7 +15,7 @@
         <option>February 2026</option>
         <option>January 2026</option>
       </select>
-      <button class="primary-btn">Create New Budget</button>
+      <button class="primary-btn" (click)="toggleCreate()">Create New Budget</button>
     </div>
   </header>
 
@@ -73,12 +73,34 @@
       </div>
     </article>
 
-    <article class="add-card card">
+    <article class="add-card card" (click)="toggleCreate()">
       <div class="add-inner">
         <span class="add-icon">+</span>
         <h4>Add New Category</h4>
         <p>Create a custom budget limit</p>
       </div>
     </article>
+  </section>
+
+  <section class="create-panel card" *ngIf="showCreate">
+    <h3>Create New Budget</h3>
+    <div class="form-row">
+      <label>
+        Category Name
+        <input type="text" placeholder="e.g. Health" [(ngModel)]="newBudget.category" />
+      </label>
+      <label>
+        Monthly Limit
+        <input type="number" placeholder="0.00" [(ngModel)]="newBudget.limit" />
+      </label>
+      <label>
+        Color
+        <input type="color" [(ngModel)]="newBudget.color" />
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="ghost-btn" (click)="toggleCreate()">Cancel</button>
+      <button class="primary-btn" (click)="createBudget()">Save Budget</button>
+    </div>
   </section>
 </section>

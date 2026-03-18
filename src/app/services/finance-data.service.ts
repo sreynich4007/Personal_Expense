@@ -29,6 +29,22 @@ export class FinanceDataService {
   addTransaction(data: any) {
     const current = this.transactions.value;
     this.transactions.next([data, ...current]);
+
+    // If it's an expense, try to update matching budget category
+    if (data.amount < 0) {
+      const updated = this.budgets.value.map(b => {
+        if (b.category?.toLowerCase() === data.category?.toLowerCase()) {
+          return { ...b, spent: (b.spent || 0) + Math.abs(data.amount) };
+        }
+        return b;
+      });
+      this.budgets.next(updated);
+    }
+  }
+
+  addBudget(budget: { category: string; spent: number; limit: number; color: string }) {
+    const current = this.budgets.value;
+    this.budgets.next([budget, ...current]);
   }
 
   getTotals() {

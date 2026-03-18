@@ -54,4 +54,20 @@ export class TransactionsComponent implements OnInit {
 
     this.form = { type: this.form.type, amount: null, description: '', category: '', date: '' };
   }
+
+  exportCsv(): void {
+    if (!this.allTransactions.length) return;
+    const rows = [
+      ['Date', 'Description', 'Category', 'Amount'],
+      ...this.allTransactions.map(t => [t.date, t.description, t.category, t.amount])
+    ];
+    const csvContent = rows.map(r => r.map(String).map(v => `"${v.replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'transactions.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 }

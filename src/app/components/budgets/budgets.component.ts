@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common'; // Fixes *ngFor and currency pipe
+import { FormsModule } from '@angular/forms';
 import { FinanceDataService } from '../../services/finance-data.service';
 
 @Component({
   selector: 'app-budgets',
   standalone: true,
-  imports: [CommonModule], // Add CommonModule here
+  imports: [CommonModule, FormsModule], // Add CommonModule here
   templateUrl: './budgets.component.html',
   styleUrls: ['./budgets.component.css']
 })
@@ -15,6 +16,12 @@ export class BudgetsComponent implements OnInit {
   totalLimit = 0;
   remaining = 0;
   usedPercent = 0;
+  showCreate = false;
+  newBudget = {
+    category: '',
+    limit: null as number | null,
+    color: '#3b82f6'
+  };
 
   constructor(private financeService: FinanceDataService) {}
 
@@ -45,5 +52,21 @@ export class BudgetsComponent implements OnInit {
     this.totalLimit = totals.limit;
     this.remaining = Math.max(0, this.totalLimit - this.totalSpent);
     this.usedPercent = this.getPercent(this.totalSpent, this.totalLimit);
+  }
+
+  toggleCreate(): void {
+    this.showCreate = !this.showCreate;
+  }
+
+  createBudget(): void {
+    if (!this.newBudget.category || !this.newBudget.limit) return;
+    this.financeService.addBudget({
+      category: this.newBudget.category,
+      spent: 0,
+      limit: this.newBudget.limit,
+      color: this.newBudget.color
+    });
+    this.newBudget = { category: '', limit: null, color: '#3b82f6' };
+    this.showCreate = false;
   }
 }
